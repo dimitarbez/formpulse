@@ -1,0 +1,31 @@
+name: Landing design review
+on:
+  push:
+    branches: [design/postal-field-guide]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node --test backend/server.test.mjs
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /formpulse
+          NEXT_PUBLIC_FORMPULSE_API_URL: https://example.invalid
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/capture-review.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formlookout-responsive-captures
+          path: review/
+          retention-days: 7
+      - run: npm run test:e2e
+

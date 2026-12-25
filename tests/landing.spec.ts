@@ -2,10 +2,10 @@ import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 test('responsive layout at five viewport widths',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- for(const width of [320,390,768,1440,3840]){
+ for(const width of [320,390,768,1024,1440,3840]){
   await page.setViewportSize({width,height:900});await page.goto('.');
-  await expect(page.getByRole('heading',{level:1})).toHaveText(/Your site is up.*Your inbox says otherwise/s);
-  await expect(page.getByRole('figure',{name:/THE NIGHT WATCH/})).toBeVisible();
+  await expect(page.getByRole('heading',{level:1})).toHaveText(/Don’t let good leads go missing/s);
+  await expect(page.getByRole('figure',{name:/The dispatch desk/})).toBeVisible();
   await expect(page.getByText('SIMULATED CHECK',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  }
@@ -92,7 +92,7 @@ test('static routes and WCAG checks',async({page,request})=>{
 test('signal room compares example delivery outcomes without checking a website',async({page})=>{
  await page.route('**/api/**',r=>r.abort());
  await page.goto('.');
- const watch=page.getByRole('figure',{name:/THE NIGHT WATCH/});
+ const watch=page.getByRole('figure',{name:/The dispatch desk/});
  await expect(watch.getByRole('status')).toContainText('The form said');
  await watch.getByRole('button',{name:'Delivered email'}).focus();
  await page.keyboard.press('Enter');
@@ -100,4 +100,14 @@ test('signal room compares example delivery outcomes without checking a website'
  await expect(watch.getByRole('status')).toContainText('The message made it.');
  await watch.getByRole('button',{name:'Missing email'}).click();
  await expect(watch.getByRole('status')).toContainText('The test inbox stayed empty');
+});
+
+test('field kit changes the example and can be operated using the keyboard',async({page})=>{
+ await page.goto('.');
+ await page.getByRole('button',{name:/Delivery receipt/}).focus();
+ await page.keyboard.press('Enter');
+ await expect(page.getByRole('heading',{name:'Ask the inbox, too.'})).toBeVisible();
+ await expect(page.getByText('Delivery deadline')).toBeVisible();
+ await page.getByRole('button',{name:/Failure alert/}).click();
+ await expect(page.getByRole('heading',{name:'Bring the evidence.'})).toBeVisible();
 });
