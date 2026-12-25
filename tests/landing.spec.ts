@@ -24,7 +24,9 @@ test('browser demo, failed check and replay',async({page})=>{
 test('ROI defaults, pricing toggle and mobile navigation',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('.');
  await page.getByRole('button',{name:'Open menu'}).click();
- await page.getByRole('navigation',{name:'Mobile navigation'}).getByRole('link',{name:'Pricing'}).click();
+ const menu=page.getByRole('navigation',{name:'Mobile navigation'});
+ await expect(menu.getByRole('button',{name:'Join early access',exact:true})).toBeVisible();
+ await menu.getByRole('link',{name:'Pricing'}).click();
  await expect(page).toHaveURL(/#pricing/);
  await page.getByRole('button',{name:/Annual/}).click();
  await expect(page.getByText('€190 billed annually')).toBeVisible();
@@ -47,12 +49,13 @@ test('configured waitlist validates, reports server failure, then success',async
   await route.fulfill(count===1?{status:500,json:{ok:false}}:{status:201,json:{ok:true}});
  });
  await page.goto('.');
- const url=page.getByLabel('Your website URL').first();
+ const url=page.locator('#site-hero');
+ await expect(page.locator('form').filter({has:page.locator('#site-final')}).getByRole('button',{name:'Join early access',exact:true})).toBeVisible();
  await url.fill('not a url');
- await page.getByRole('button',{name:'Check my form'}).first().click();
+ await page.locator('form').filter({has:page.locator('#site-hero')}).getByRole('button',{name:'Join early access',exact:true}).click();
  await expect(page.locator('#error-hero')).toContainText(/website URL/);
  await url.fill('example.com');
- await page.getByRole('button',{name:'Check my form'}).first().click();
+ await page.locator('form').filter({has:page.locator('#site-hero')}).getByRole('button',{name:'Join early access',exact:true}).click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
  await dialog.getByLabel('Email').fill('probe@example.com');await dialog.getByLabel('Managed websites').fill('4');
  const website=dialog.getByLabel('Website URL');
