@@ -1,4 +1,4 @@
-# FormPulse
+# FormLookout
 Static Next.js App Router / TypeScript site for a proposed contact-form monitoring service. The dashboard, failure screenshot and browser replay are illustrative. The landing page does not scan sites, charge for plans or create accounts.
 
 ## Run locally

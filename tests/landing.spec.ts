@@ -4,7 +4,9 @@ test('responsive layout at five viewport widths',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  for(const width of [320,390,768,1440,3840]){
   await page.setViewportSize({width,height:900});await page.goto('.');
-  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  await expect(page.getByRole('heading',{level:1})).toHaveText(/Your site is up.*Your inbox says otherwise/s);
+  await expect(page.getByRole('figure',{name:/THE NIGHT WATCH/})).toBeVisible();
+  await expect(page.getByText('SIMULATED CHECK',{exact:true})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
  }
  expect(errors).toEqual([]);

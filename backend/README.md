@@ -1,4 +1,4 @@
-# FormPulse waitlist API
+# FormLookout waitlist API
 
 A persistent, same-project service to pair with the static landing page on GitHub Pages, which cannot run an API. This service **only** accepts early-access signups and aggregates landing-page engagement. It never fetches, scans, or submits to any website a visitor enters. It does not send email, install trackers, or provide public read/export routes.
 
