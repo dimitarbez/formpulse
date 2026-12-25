@@ -100,6 +100,8 @@ test('signal room compares example delivery outcomes without checking a website'
  await expect(watch.getByRole('status')).toContainText('The message made it.');
  await watch.getByRole('button',{name:'Missing email'}).click();
  await expect(watch.getByRole('status')).toContainText('The test inbox stayed empty');
+ await watch.getByRole('button',{name:'Submit error'}).click();
+ await expect(watch.getByRole('status')).toContainText('HTTP 500');
 });
 
 test('field kit changes the example and can be operated using the keyboard',async({page})=>{

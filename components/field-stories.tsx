@@ -1,10 +1,11 @@
 'use client';
 import {useState} from 'react';
-import {Lookout,Postmark} from './lookout';
+import {Lookout} from './lookout';
+import {MailRoute} from './mail-route';
 
 export function Problem(){return <section className="field-section blind" id="why"><div className="container blind-grid"><div><span className="rubric">01 / THE BLIND SPOT</span><h2>A green light can tell<br/>a little white lie.</h2><p>Your homepage loads. Your contact form says “Thanks!” Neither tells you whether a customer’s message reached your inbox.</p></div><figure className="two-slips"><figcaption>Same website. Same Monday morning.</figcaption><div><span>UPTIME CHECK</span><b>200 OK</b><small>The website answered.</small></div><div><span>DELIVERY CHECK</span><b>Inbox empty</b><small>The inquiry didn’t arrive.</small></div></figure></div></section>}
 const steps=[['01','Claim your patch','Verify a website you own or manage before any testing is enabled.'],['02','Write a test inquiry','Pick the form, name the fields and define what success looks like.'],['03','Watch it all the way','Choose a schedule. Add an inbox check when a thank-you page isn’t enough.']];
-export function Guide(){return <section className="field-section" id="how-it-works" tabIndex={-1}><div className="container guide"><div className="chapter-heading"><span className="rubric">02 / HOW IT WORKS</span><h2>From form<br/>to front door.</h2><p>The route we’re building for each test inquiry.</p><Postmark/></div><ol className="route-steps">{steps.map(([n,h,p])=><li key={n}><span>{n}</span><div><h3>{h}</h3><p>{p}</p></div></li>)}</ol></div></section>}
+export function Guide(){return <section className="field-section" id="how-it-works" tabIndex={-1}><div className="container guide"><div className="chapter-heading"><span className="rubric">02 / HOW IT WORKS</span><h2>From form<br/>to front door.</h2><p>The route we’re building for each test inquiry.</p><MailRoute/></div><ol className="route-steps">{steps.map(([n,h,p])=><li key={n}><span>{n}</span><div><h3>{h}</h3><p>{p}</p></div></li>)}</ol></div></section>}
 const tools=[
  {tab:'Browser check',n:'01',title:'Check like a customer.',body:'Open the page, fill the fields and submit in a real browser. See the step that failed, not just the HTTP status.',label:'BROWSER / RUN LOG',lines:[['01','Page loaded','OK'],['02','Fields filled','OK'],['03','Submit form','500']]},
  {tab:'Delivery receipt',n:'02',title:'Ask the inbox, too.',body:'Optionally verify receipt at a configured destination. A success message on the page is not proof of delivery.',label:'INBOX / RECEIPT',lines:[['01','Confirmation shown','OK'],['02','Watch test inbox','…'],['03','Delivery deadline','MISS']]},
