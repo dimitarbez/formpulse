@@ -18,7 +18,7 @@ export function Dashboard(){
  const selectedSite=selected===null?null:monitored[selected];
  return <section id="demo" className="demo-section" aria-label="Interactive product demo">
  <div className="demo-shell">
- <div className="browser-bar"><div className="window-dots" aria-hidden="true"><i/><i/><i/></div><span className="browser-url"><LockKeyhole size={11}/> app.formpulse.example / overview</span><span className="demo-tag"><i/> Demo workspace</span></div>
+ <div className="browser-bar"><div className="window-dots" aria-hidden="true"><i/><i/><i/></div><span className="browser-url"><LockKeyhole size={11}/> app.formlookout.example / overview</span><span className="demo-tag"><i/> Demo workspace</span></div>
  <div className="dashboard-grid">
  <aside className="dash-sidebar" aria-label="Demo navigation"><div className="workspace"><span className="workspace-icon">S</span><div><strong>Studio North</strong><small>Example workspace</small></div></div><div className="dash-group">WORKSPACE</div>
  {([{name:'Overview',icon:LayoutGrid},{name:'Monitors',icon:Globe2},{name:'Activity',icon:History}] as const).map(({name,icon:Icon})=><button type="button" className={tab===name?'dash-link active':'dash-link'} aria-pressed={tab===name} key={name} onClick={()=>{setTab(name);setSelected(null);}}><Icon size={15}/>{name}</button>)}

@@ -25,7 +25,7 @@ export function UrlForm({source,onAccess}:{source:string,onAccess:(v:Access)=>vo
   catch(err){setError((err as Error).message);}
  }
  return <div className="url-wrap"><form className="url-form" onSubmit={submit} noValidate>
-  <div className="url-entry"><Globe2 size={17} aria-hidden="true"/><label className="sr-only" htmlFor={'site-'+source}>Your website URL</label><input id={'site-'+source} inputMode="url" autoComplete="url" placeholder="yourwebsite.com" value={value} onChange={e=>{setValue(e.target.value);if(error)setError('');}} aria-invalid={!!error} aria-describedby={error?'error-'+source:undefined}/></div>
+  <div className="url-entry"><Globe2 size={17} aria-hidden="true"/><label className="sr-only" htmlFor={'site-'+source}>Your website URL</label><input id={'site-'+source} inputMode="url" autoComplete="url" placeholder="example.com" value={value} onChange={e=>{setValue(e.target.value);if(error)setError('');}} aria-invalid={!!error} aria-describedby={error?'error-'+source:undefined}/></div>
   <Button type="submit">Join early access <ArrowRight size={16} aria-hidden="true"/></Button>
  </form>{error&&<p className="form-error" role="alert" id={'error-'+source}>{error}</p>}</div>;
 }

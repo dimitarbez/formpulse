@@ -43,3 +43,4 @@
 .incident-bottom{margin-top:8px;border-top:1px solid #45536a;padding-top:11px;color:#f7cfbc;font-size:13px}
 @media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr);padding:54px 0 28px;gap:23px}.hero-copy>p{max-width:580px}.lookout-incident{width:min(100%,580px)}}
 @media(max-width:520px){.hero{padding:34px 0 22px;gap:19px}.hero h1{font-size:clamp(34px,8.5vw,49px);margin:10px 0 13px}.hero-copy>p{font-size:16px;margin-bottom:15px}.lookout-incident{padding:15px}.lookout-incident li{gap:7px}}
+@media(min-width:521px) and (max-width:880px){.lookout-incident{width:100%}}
