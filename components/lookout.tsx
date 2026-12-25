@@ -3,16 +3,20 @@
 type Pose = 'watch'|'signal'|'deliver'|'listen';
 const ink='#213c31',cream='#fff1ce',orange='#df713c',fern='#61815d';
 export function Lookout({pose='watch',className=''}:{pose?:Pose;className?:string}) {
- return <svg className={'pip '+className} viewBox="0 0 208 208" aria-hidden="true" focusable="false" fill="none">
+ return <svg className={'pip '+className} viewBox="0 0 208 208" data-pose={pose} aria-hidden="true" focusable="false" fill="none">
  {pose==='watch'?<g>
   <path fill={orange} d="M91 177h15l-1 15 23 5v6H72l1-6 18-8Zm34 2 14-2 5 14 24 6-1 6h-36Z"/>
   <path fill={ink} d="M24 180c20-17 23-50 39-75 10-16 25-23 38-36 10-10 21-16 36-13 14 2 26 13 31 26l-3 21c-7 12-12 27-15 41-6 29-26 49-55 49-18 0-33-7-43-18l-28 5Z"/>
   <path fill={cream} d="M123 96c10-7 24-5 32 1-8 9-13 20-16 31-5 19-16 46-44 50-13 2-26-2-32-9 13-7 22-15 38-34 11-13 14-31 22-39Z"/>
   <path fill={fern} d="M97 73c4-15 12-28 27-31 17-5 32 1 40 16l14 4 2 7-74 12Z"/>
-  <path fill={orange} d="m155 90 29-7 13 7-30 15-12-6Z"/>
-  <path fill={ink} d="m139 81 36-18 13 12-31 22 15-6 8 14-38 19-9-13 9-8Z"/>
-  <path fill={cream} d="M174 64c5-4 10-2 13 2 3 4 2 10-2 13-5 4-11 3-14-2-3-4-1-10 3-13Zm-2 28c4-3 10-3 13 2 3 4 2 10-3 13-4 4-10 3-13-2-3-4-2-9 3-13Z"/>
-  <path fill={ink} d="M177 68c3-2 6 1 6 3 1 5-4 7-6 4-2-2-2-5 0-7Zm-2 28c3-2 6 0 6 3 0 4-4 6-6 3-2-2-2-4 0-6ZM76 160c12-19 29-29 67-52l6 10c-14 25-39 47-68 49Z"/>
+  <path fill={orange} d="m154 100 26 3 13 12-34 2-10-9Z"/>
+  <path fill={ink} d="m133 83 46-13 10 3c8 4 10 16 3 23l-48 13-11-15Z"/>
+  <path fill={fern} d="m141 85 33-10 5 5-33 10Z"/>
+  <ellipse cx="161" cy="93" rx="9.5" ry="11.5" transform="rotate(12 161 93)" fill={cream}/>
+  <ellipse cx="183" cy="85" rx="9.5" ry="11.5" transform="rotate(12 183 85)" fill={cream}/>
+  <ellipse cx="161" cy="93" rx="5" ry="6.8" fill={fern}/>
+  <ellipse cx="183" cy="85" rx="5" ry="6.8" fill={fern}/>
+  <path fill={ink} d="M76 160c12-19 32-30 72-64l6 10c-14 25-39 54-73 61Z"/>
  </g>:pose==='signal'?<g>
   <path fill={ink} d="m137 157 38-116 5 1-36 118Z"/>
   <path fill={orange} d="m177 40 28 7-9 25-27-10Z"/>

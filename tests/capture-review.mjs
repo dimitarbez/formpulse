@@ -14,7 +14,15 @@ try{
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
  if(overflow)throw Error('Overflow at '+width+': '+overflow);
  if(width!==320){await page.screenshot({path:'review/formlookout-'+width+'.png',fullPage:true});await page.screenshot({path:'review/hero-'+width+'.png'});}
- if(width===1440)await page.locator('.dispatch').screenshot({path:'review/dispatch.png'});
+ if(width===1440||width===390){
+  const desk=page.locator('.dispatch');
+  await desk.screenshot({path:'review/dispatch-'+width+'-watch.png'});
+  for(const [btn,pose] of [['Submit error','signal'],['Delivered email','deliver']]){
+   await desk.getByRole('button',{name:btn}).click();
+   await desk.locator('[data-pose='+pose+']').waitFor({state:'visible'});
+   await desk.screenshot({path:'review/dispatch-'+width+'-'+pose+'.png'});
+  }
+ }
  await page.close();}
 }finally{await browser?.close();server.kill();}
 
