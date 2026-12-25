@@ -40,7 +40,8 @@ test('configured waitlist validates, reports server failure, then success',async
  let count=0;
  await page.route('**/api/**',async route=>{
   const path=new URL(route.request().url()).pathname;
-  if(path==='/api/events'){await route.fulfill({status:200,json:{ok:true}});return;}
+  if(path.endsWith('/api/events')){await route.fulfill({status:200,json:{ok:true}});return;}
+  expect(path).toMatch(/\/api\/waitlist$/);
   count++;
   expect(route.request().postDataJSON()).toMatchObject({email:'probe@example.com',website:'https://example.com/',managedWebsites:4,source:'hero'});
   await route.fulfill(count===1?{status:500,json:{ok:false}}:{status:201,json:{ok:true}});
