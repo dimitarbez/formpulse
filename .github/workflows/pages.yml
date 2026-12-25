@@ -29,6 +29,8 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           NEXT_PUBLIC_FORMPULSE_API_URL: ${{ vars.FORMPULSE_API_URL }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.FORMPULSE_CONTACT_EMAIL }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

@@ -54,6 +54,17 @@ test('configured waitlist validates, reports server failure, then success',async
  await page.getByRole('button',{name:'Check my form'}).first().click();
  const dialog=page.getByRole('dialog');await expect(dialog).toBeVisible();
  await dialog.getByLabel('Email').fill('probe@example.com');await dialog.getByLabel('Managed websites').fill('4');
+ const website=dialog.getByLabel('Website URL');
+ for (const invalid of ['123','127.0.0.1','192.168.1.1','localhost','host.internal']) {
+  await website.fill(invalid);
+  await dialog.getByRole('button',{name:'Join early access'}).click();
+  await expect(website).toBeFocused();
+  await expect(website).toHaveAttribute('aria-invalid','true');
+  await expect(dialog.getByRole('alert')).toContainText('public domain');
+  expect(count).toBe(0);
+ }
+ await website.fill('example.com');
+ await expect(website).not.toHaveAttribute('aria-invalid','true');
  await dialog.getByRole('button',{name:'Join early access'}).click();
  await expect(dialog.getByRole('alert')).toContainText('couldn’t confirm your signup');
  await dialog.getByRole('button',{name:'Join early access'}).click();
