@@ -88,3 +88,16 @@ test('static routes and WCAG checks',async({page,request})=>{
   expect(a.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))).toEqual([]);
  }
 });
+
+test('signal room compares example delivery outcomes without checking a website',async({page})=>{
+ await page.route('**/api/**',r=>r.abort());
+ await page.goto('.');
+ const watch=page.getByRole('figure',{name:/THE NIGHT WATCH/});
+ await expect(watch.getByRole('status')).toContainText('The form said');
+ await watch.getByRole('button',{name:'Delivered email'}).focus();
+ await page.keyboard.press('Enter');
+ await expect(watch.getByRole('button',{name:'Delivered email'})).toHaveAttribute('aria-pressed','true');
+ await expect(watch.getByRole('status')).toContainText('The message made it.');
+ await watch.getByRole('button',{name:'Missing email'}).click();
+ await expect(watch.getByRole('status')).toContainText('The test inbox stayed empty');
+});
